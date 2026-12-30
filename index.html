@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Website</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Worship songs by Panha Khievsak, singer and songwriter from Cambodia. Listen, invite him to sing, and support the music."><meta property="og:title" content="Panha Khievsak"><meta property="og:description" content="Listen to worship songs by Panha Khievsak."><meta property="og:image" content="https://i.audiomack.com/panhakhievsak/670fd3eb17.webp?width=1200"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Website</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:var(--size) var(--font),'Kantumruy Pro',sans-serif}
 header,section,footer{max-width:1000px;margin:auto;padding:40px 20px}header{text-align:center}
@@ -16,29 +16,52 @@ h1{font-size:clamp(2.8em,11vw,4.6em);letter-spacing:-.03em}
 article h3{font-family:'Source Serif 4',serif;text-transform:none;margin:10px 0 4px}
 .feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;background:#000;color:#fff}
 .feature>div:first-child{padding:32px}.feature h2{font-size:2.4em;margin:8px 0 16px}.feature .btn{border-color:#fff}.feature .frame{border-radius:0}
+#site .frame{transition:transform .25s,box-shadow .25s}@media(hover:hover){#site .frame:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 12px 24px rgba(0,0,0,.25);position:relative}}#site .frame:active{transform:scale(1.04)}
+.btn{transition:transform .2s,box-shadow .2s}@media(hover:hover){.btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 6px 14px rgba(0,0,0,.25)}}.btn:active{transform:scale(1.05)}
+.btn.edit{background:#ffd54a;border-color:#ffd54a;color:#111;font-size:14px}
+footer{padding-bottom:90px!important}
 #admin .frame{max-width:320px;cursor:grab;touch-action:none;margin:8px 0}
+html{scroll-behavior:smooth}
+section{border-top:1px solid rgba(128,128,128,.25)}
+h2{font-size:2em;text-align:center}
+#site article{border:1px solid rgba(128,128,128,.25);border-radius:14px;padding:12px}
+#site article .btn{font-size:13px;padding:7px 12px;margin:3px}
+#join,#book{text-align:center}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0}
+.btn:focus-visible,a:focus-visible{outline:3px solid #4a90ff;outline-offset:2px}
+@media(max-width:600px){header,section,footer{padding:28px 16px}.feature>div:first-child{padding:24px;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#site .frame,.btn{transition:none}}
+body>main>header{max-width:none;padding-top:56px;background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(240,180,76,.28),transparent)}
+#site h1,#site h2{font-family:'Playfair Display','Kantumruy Pro',serif;letter-spacing:-.01em}
+.btn.main{color:var(--on,#111)}
+dialog{color:#111;--fg:#111}
+.feature{margin:0 auto;max-width:1000px;border-radius:18px;overflow:hidden;width:calc(100% - 32px);padding:0!important}
+#site section>p{text-align:center;max-width:56ch;margin:0 auto 16px}
+.center{text-align:center}.qr{max-width:240px;width:100%;display:block;margin:12px auto;border-radius:12px}
 </style></head><body><main id="site"></main><dialog id="dlg"></dialog><div id="admin" hidden></div><div id="toast" hidden style="position:fixed;bottom:16px;left:16px;right:16px;background:#111;color:#fff;padding:12px;border-radius:10px;text-align:center;z-index:9"></div>
 <script>
-const API=""; // paste your Apps Script web app URL here
-let D={name:"Panha Khievsak",tagline:"Worship • Singer • Songwriter",telegram:"yourusername",botlink:"",payinfo:"Scan the KHQR, pay, then send your order.",payqr:"",hero:"",heroTag:"NEW SINGLE",heroTitle:"Your Song Title",bg:"#ffffff",fg:"#111111",accent:"#111111",font:"Instrument Sans",size:16,weight:700,case:"none",radius:30,
-buttons:["YouTube|https://youtube.com","Spotify|https://open.spotify.com","Apple Music|https://music.apple.com","Amazon Music|https://music.amazon.com","Deezer|https://deezer.com"].map(s=>({label:s.split("|")[0],url:s.split("|")[1]})),
-community:[{label:"Facebook",url:"https://facebook.com"},{label:"Instagram",url:"https://instagram.com"},{label:"Telegram Channel",url:"https://t.me/yourchannel"}],
-songs:[["Your Newest Song","Single","#2b3a9f","#e3201b","New"],["Second Song","Single","#1d1d1d","#f3ead8","Song"],["First Album","Album","#c9bfae","#111","Album"]].map(a=>({title:a[0],type:a[1],img:"",art:a.slice(2),youtube:"https://youtube.com",spotify:"https://open.spotify.com",apple:"https://music.apple.com"})),
-journal:[{title:"My story",date:"2026",text:"Write about yourself here."}],items:[{name:"T-shirt",price:"15",text:"Sample item"}]};
+const API=""; // after the script works, put this between the quotes: https://script.google.com/macros/s/AKfycby4wguLgm6oy4JDe-AoOXuAGHzfhXyxjQIcEjrDIMaOqhPp842qagYTUeSgXIaRklx1/exec
+let D={name:"Panha Khievsak",tagline:"Worship • Singer • Songwriter",telegram:"panhaservejesus",botlink:"",payinfo:"Scan the KHQR, pay, then send your order.",payqr:"",hero:"",heroTag:"LATEST SINGLE",heroTitle:"Your Song Title",bg:"#12102a",fg:"#f7f3ea",accent:"#f0b44c",font:"Instrument Sans",size:16,weight:700,case:"none",radius:30,
+buttons:[{"label": "YouTube", "url": "https://www.youtube.com/@panhakhievsak"}, {"label": "Spotify", "url": "https://open.spotify.com/artist/0mShQtFs9v3K1Yrz6PWsHN"}, {"label": "Apple Music", "url": "https://music.apple.com/kh/artist/panha-khievsak/6786866866"}, {"label": "Audiomack", "url": "https://audiomack.com/panhakhievsak"}],
+community:[{"label": "Facebook", "url": "https://www.facebook.com/panhaservejesus/"}, {"label": "Instagram", "url": "https://www.instagram.com/khievsakpanha/"}, {"label": "Telegram", "url": "https://t.me/panhaservejesus"}, {"label": "TikTok", "url": "https://www.tiktok.com/@panhaservejesus"}],
+songs:[{"title": "I JUST WANT YOU", "type": "Single", "art": ["#1d1d1d", "#f3ead8", "Song"], "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20I%20JUST%20WANT%20YOU", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20I%20JUST%20WANT%20YOU", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20I%20JUST%20WANT%20YOU", "audiomack": "https://audiomack.com/panhakhievsak/song/i-just-want-you", "cover": "https://i.audiomack.com/panhakhievsak/d795472be1.webp?width=600"}, {"title": "THANK YOU", "type": "Single", "art": ["#2b3a9f", "#e3201b", "Song"], "audiomack": "https://audiomack.com/panhakhievsak/song/thankyou", "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20THANK%20YOU", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20THANK%20YOU", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20THANK%20YOU", "cover": "https://i.audiomack.com/panhakhievsak/c9fc058e0a.webp?width=600"}, {"title": "YOU'VE BEEN SO GOOD", "type": "Single", "art": ["#1d1d1d", "#f3ead8", "Song"], "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20YOU%27VE%20BEEN%20SO%20GOOD", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20YOU%27VE%20BEEN%20SO%20GOOD", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20YOU%27VE%20BEEN%20SO%20GOOD", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20YOU%27VE%20BEEN%20SO%20GOOD"}, {"title": "FATHER'S LOVE", "type": "Single", "art": ["#c9bfae", "#111", "Song"], "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20FATHER%27S%20LOVE", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20FATHER%27S%20LOVE", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20FATHER%27S%20LOVE", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20FATHER%27S%20LOVE"}, {"title": "OH JESUS", "type": "Single", "art": ["#2b3a9f", "#e3201b", "Song"], "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20OH%20JESUS", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20OH%20JESUS", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20OH%20JESUS", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20OH%20JESUS"}, {"title": "ONE HOPE", "type": "Single", "art": ["#1d1d1d", "#f3ead8", "Song"], "spotify": "https://open.spotify.com/track/7EfdFqWH3FLUNWNQkKca0r", "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20ONE%20HOPE", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20ONE%20HOPE", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20ONE%20HOPE", "cover": "https://i.scdn.co/image/ab67616d0000b273e51a9690f9a514717fd2c775"}, {"title": "Blessed Like This", "type": "Single", "art": ["#c9bfae", "#111", "Song"], "amazon": "https://music.amazon.com/albums/B0H8HTQ49N", "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20Blessed%20Like%20This", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20Blessed%20Like%20This", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20Blessed%20Like%20This", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20Blessed%20Like%20This"}, {"title": "Praise Him", "type": "Single", "art": ["#2b3a9f", "#e3201b", "Song"], "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20Praise%20Him", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20Praise%20Him", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20Praise%20Him", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20Praise%20Him"}, {"title": "One Promise", "type": "Single", "art": ["#1d1d1d", "#f3ead8", "Song"], "amazon": "https://music.amazon.com/albums/B0H7Z93XGX", "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20One%20Promise", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20One%20Promise", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20One%20Promise", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20One%20Promise"}, {"title": "Can't Stop Me Now (Remix)", "type": "Single", "art": ["#c9bfae", "#111", "Song"], "amazon": "https://music.amazon.com/albums/B0H8Z6RFF3", "youtube": "https://www.youtube.com/results?search_query=Panha%20Khievsak%20Can%27t%20Stop%20Me%20Now%20%28Remix%29", "spotify": "https://open.spotify.com/search/Panha%20Khievsak%20Can%27t%20Stop%20Me%20Now%20%28Remix%29", "apple": "https://music.apple.com/kh/search?term=Panha%20Khievsak%20Can%27t%20Stop%20Me%20Now%20%28Remix%29", "audiomack": "https://audiomack.com/search?q=Panha%20Khievsak%20Can%27t%20Stop%20Me%20Now%20%28Remix%29"}].map(({art:a,...o})=>({...o,img:"",art:a})),
+events:[],journal:[{title:"My story",date:"2026",text:"My vision is to see worship songs influence people by God’s presence. I love blending Pop, CCM, R&B and fresh remixes, because worship shouldn’t be boxed into one sound."}],items:[{name:"T-shirt",price:"15",text:"Sample item"}]};
 const art=(bg,fg,word)=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="${bg}"/><circle cx="300" cy="640" r="300" fill="#fff" opacity=".85"/><text x="300" y="260" font-family="Georgia,serif" font-style="italic" font-size="130" text-anchor="middle" fill="${fg}">${word}</text></svg>`);
-D.songs.forEach(x=>x.img=art(...x.art));
-D.hero=art("#2b3a9f","#e3201b","Sample");
-D.journal[0].img=art("#1d1d1d","#f3ead8","Story");
-D.items=[["T-shirt","15","#c9bfae","#111","Tee"],["Cap","10","#8f1d1d","#fff","Cap"],["Hoodie","30","#222","#e9e2d0","Hoodie"]].map(a=>({name:a[0],price:a[1],text:"Sample item",img:art(a[2],a[3],a[4])}));
+D.songs.forEach(x=>x.img=x.cover||art(...x.art));
+D.hero="https://i.audiomack.com/panhakhievsak/670fd3eb17.webp?width=800";
+D.journal[0].img=D.hero;
+D.items=[["T-shirt","15","#c9bfae","#111","Tee"]].map(a=>({name:a[0],price:a[1],text:"Sample item",img:art(a[2],a[3],a[4])}));
 let admin=false,owner=false,token="";try{token=localStorage.getItem("token")||""}catch(e){}
 function say(m){const t=document.querySelector("#toast");(document.querySelector("#dlg[open]")||document.body).append(t);t.textContent=m;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>t.hidden=true,3500)}
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),safe=u=>/^https?:\/\//i.test(u)?esc(u):"#";
 const num=(v,d)=>v!==""&&v!=null&&isFinite(v)?+v:d;
-const pic=(o,k="img")=>o[k]?`<div class="frame" data-k="${k}" style="aspect-ratio:${/^\d+\/\d+$/.test(o.ratio)?o.ratio:"1/1"}"><img src="${esc(o[k])}" alt="" style="object-position:${num(o.x,50)}% ${num(o.y,50)}%;transform:scale(${num(o.zoom,1)});transform-origin:${num(o.x,50)}% ${num(o.y,50)}%"></div>`:"";
-const links=o=>[["youtube","YouTube"],["spotify","Spotify"],["apple","Apple Music"]].filter(a=>o[a[0]]).map(a=>`<a class="btn" target="_blank" rel="noopener" href="${safe(o[a[0]])}">${a[1]}</a>`).join("");
-let filter="All";
+const pic=(o,k="img")=>o[k]?`<div class="frame" data-k="${k}" style="aspect-ratio:${/^\d+\/\d+$/.test(o.ratio)?o.ratio:"1/1"}"><img loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=art('#2b3a9f','#fff','Photo')" src="${esc(o[k])}" alt="" style="object-position:${num(o.x,50)}% ${num(o.y,50)}%;transform:scale(${num(o.zoom,1)});transform-origin:${num(o.x,50)}% ${num(o.y,50)}%"></div>`:"";
+const links=o=>[["youtube","YouTube"],["spotify","Spotify"],["apple","Apple Music"],["amazon","Amazon Music"],["audiomack","Audiomack"]].filter(a=>o[a[0]]).map(a=>`<a class="btn" target="_blank" rel="noopener" href="${safe(o[a[0]])}">${a[1]}</a>`).join("");
+let filter="All",target="",preview=false;
+const ed=(t,l="Edit")=>admin&&!preview?`<button class="btn edit" onclick="openAdmin('${t}')">✎ ${l}</button>`:"";
+const add=(n,l)=>admin&&!preview?`<button class="btn edit" onclick="addNew('${n}')">+ ${l}</button>`:"";
 function musicPage(){
- $("#site").innerHTML=`<header><a class="btn" href="#home">← Home</a><h1>Music</h1>${["All","Single","Album"].map(t=>`<button class="btn${t===filter?" main":""}" onclick="filter='${t}';render()">${t==="All"?t:t+"s"}</button>`).join("")}</header><section><div class="grid">${D.songs.filter(x=>filter==="All"||(x.type||"Single")===filter).map(x=>`<article>${pic(x)}<h3>${esc(x.title)}</h3><small>${esc(x.type||"Single")}</small><br>${links(x)}</article>`).join("")}</div></section>`;
+ $("#site").innerHTML=`<header><a class="btn" href="#home">← Home</a><h1>Music</h1>${add("songs","Add song")}<br>${["All","Single","Album"].map(t=>`<button class="btn${t===filter?" main":""}" onclick="filter='${t}';render()">${t==="All"?t:t+"s"}</button>`).join("")}</header><section><div class="grid">${D.songs.filter(x=>filter==="All"||(x.type||"Single")===filter).map(x=>`<article>${pic(x)}<h3>${esc(x.title)}</h3><small>${esc(x.type||"Single")}</small><br>${links(x)}${ed("songs."+D.songs.indexOf(x))}</article>`).join("")}</div></section>`;
 }
 let page=location.hash;
 function show(){
@@ -48,22 +71,36 @@ function show(){
 }
 addEventListener("hashchange",()=>{page=location.hash;show()});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();page=a.getAttribute("href");try{history.pushState(null,"",page)}catch(x){}show()});
+async function shareSite(){
+ const url=location.origin+location.pathname;
+ try{if(navigator.share)await navigator.share({title:D.name,url});else{await navigator.clipboard.writeText(url);say("Link copied")}}catch(e){}
+}
+function toggleButton(){
+ let b=$("#pv");
+ if(!b){b=document.body.appendChild(Object.assign(document.createElement("button"),{id:"pv",className:"btn main"}));b.style.cssText="position:fixed;right:16px;bottom:16px;z-index:5";b.onclick=()=>{preview=!preview;render()}}
+ b.hidden=!admin;b.textContent=preview?"✎ Back to editing":"👁 Preview";
+}
 function render(){
+ if(!admin)preview=false;
+ toggleButton();
  const r=document.documentElement.style;
  for(const k of["bg","fg","accent","weight","case"])r.setProperty("--"+k,D[k]);
+ const c=parseInt(String(D.accent).slice(1),16);r.setProperty("--on",(c>>16)*.3+(c>>8&255)*.59+(c&255)*.11>140?"#111":"#fff");
  r.setProperty("--size",D.size+"px");r.setProperty("--radius",D.radius+"px");r.setProperty("--font",`'${D.font}'`);
  let l=$("#gf")||document.head.appendChild(Object.assign(document.createElement("link"),{id:"gf",rel:"stylesheet"}));
- l.href=`https://fonts.googleapis.com/css2?family=${D.font.replace(/ /g,"+")}:wght@400;700&family=Kantumruy+Pro&family=Source+Serif+4&display=swap`;
+ l.href=`https://fonts.googleapis.com/css2?family=${D.font.replace(/ /g,"+")}:wght@400;700&family=Kantumruy+Pro&family=Source+Serif+4&family=Playfair+Display:wght@700&display=swap`;
  document.title=D.name;
  const me=String(D.telegram).replace(/^(https?:\/\/)?t\.me\/|@/g,"").trim();
  const msg=(text,label)=>`<a class="btn main" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(me)}?text=${encodeURIComponent(text)}">${label}</a>`;
  if(page==="#music")return musicPage();
- $("#site").innerHTML=`<header><nav><a href="#music">Music</a><a href="#journal">Journal</a><a href="#store">Store</a><a href="#book">Booking</a><a href="#join">Join</a></nav><h1>${esc(D.name)}</h1><p>${esc(D.tagline)}</p>${D.buttons.map(b=>`<a class="btn" target="_blank" rel="noopener" href="${safe(b.url)}">${esc(b.label)}</a>`).join("")}</header><div class="feature"><div><small>${esc(D.heroTag)}</small><h2>${esc(D.songs[0]?.title||D.heroTitle)}</h2>${links(D.songs[0]||{})}<br><a class="btn" href="#music">More music</a></div>${pic(D,"hero")}</div>
-<section id="journal"><h2>Journal</h2><div class="grid">${D.journal.map(j=>`<article>${pic(j)}<h3>${esc(j.title)}</h3><small>${esc(j.date)}</small><p style="white-space:pre-line">${esc(j.text)}</p></article>`).join("")}</div></section>
-<section id="store"><h2>Store</h2><div class="grid">${D.items.map(p=>`<article>${pic(p)}<h3>${esc(p.name)}</h3><p>$${esc(p.price)}<br>${esc(p.text)}</p>${msg(`Hi, I want to buy: ${p.name} ($${p.price})`,"Buy")}</article>`).join("")}</div></section>
-<section id="book"><h2>Invite me to sing</h2>${msg("Hi, I want to book you to sing.","Book me")}</section>
-<section id="join"><h2>Join my community</h2>${D.community.map(b=>`<a class="btn" target="_blank" rel="noopener" href="${safe(b.url)}">${esc(b.label)}</a>`).join("")}</section>
-<footer>${admin?`<button class="btn" onclick="openAdmin()">Edit site (${owner?"Owner":"Admin"})</button> <button class="btn" onclick="signout()">Log out</button>`:`<button class="btn" onclick="showLogin()">Staff login</button>`}</footer>`;
+ $("#site").innerHTML=`<header><nav><a href="#music">Music</a>${D.events.length?`<a href="#events">Events</a>`:""}<a href="#journal">Journal</a><a href="#store">Store</a><a href="#book">Booking</a><a href="#support">Support</a><a href="#join">Join</a></nav><h1>${esc(D.name)}</h1><p>${esc(D.tagline)}</p>${owner?ed("profile","Name, photo and design"):""}<br>${D.buttons.map(b=>`<a class="btn" target="_blank" rel="noopener" href="${safe(b.url)}">${esc(b.label)}</a>`).join("")}<button class="btn main" onclick="shareSite()">Share my music</button>${ed("buttons","Edit music links")}</header><div class="feature"><div><small>${esc(D.heroTag)}</small><h2>${esc(D.songs[0]?.title||D.heroTitle)}</h2>${links(D.songs[0]||{})}<br><a class="btn" href="#music">More music</a>${D.songs[0]?ed("songs.0","Edit this song"):""}${add("songs","Add song")}</div>${pic(D,"hero")}</div>
+${D.events.length||(admin&&!preview)?`<section id="events"><h2>Where I’m singing</h2><div class="center">${add("events","Add event")}</div><div class="grid">${D.events.map((v,i)=>`<article><h3>${esc(v.title)}</h3><b>${esc(v.date)}</b><p>${esc(v.place)}<br>${esc(v.text)}</p>${ed("events."+i)}</article>`).join("")}</div></section>`:""}
+<section id="journal"><h2>Journal</h2>${add("journal","Add story")}<div class="grid">${D.journal.map(j=>`<article>${pic(j)}<h3>${esc(j.title)}</h3><small>${esc(j.date)}</small><p style="white-space:pre-line">${esc(j.text)}</p>${ed("journal."+D.journal.indexOf(j))}</article>`).join("")}</div></section>
+<section id="store"><h2>Store</h2>${add("items","Add item")}<div class="grid">${D.items.map(p=>`<article>${pic(p)}<h3>${esc(p.name)}</h3><p>$${esc(p.price)}<br>${esc(p.text)}</p>${msg(`Hi, I want to buy: ${p.name} ($${p.price})`,"Buy")}${ed("items."+D.items.indexOf(p))}</article>`).join("")}</div></section>
+<section id="book"><h2>Invite me to sing</h2><p>Church services, youth gatherings, concerts and special events. Send me the date and place.</p>${msg("Hi, I want to book you to sing.","Book me")}</section>
+<section id="support" class="center"><h2>Support my music</h2><p>Your support helps me record and release more worship songs.</p>${D.payqr?`<img class="qr" src="${esc(D.payqr)}" alt="KHQR payment code">`:""}${msg("Hi, I want to support your music.","Support on Telegram")}${owner?ed("profile","Add my KHQR"):""}</section>
+<section id="join"><h2>Join my community</h2>${D.community.map(b=>`<a class="btn" target="_blank" rel="noopener" href="${safe(b.url)}">${esc(b.label)}</a>`).join("")}${ed("community","Edit social media")}</section>
+<footer>${admin&&!preview?`${owner?`<button class="btn" onclick="showChange()">Change password</button>`:""}<button class="btn" onclick="signout()">Log out</button>`:""}<p class="center"><small>© ${new Date().getFullYear()} ${esc(D.name)}</small></p></footer>`;
 }
 async function call(body){
  const r=await(await fetch(API,{method:"POST",body:JSON.stringify({...body,token})})).json();
@@ -94,7 +131,7 @@ $("#dlg").onclick=async e=>{
    if(API){const x=await call({action:"login",password:pass});keep(x.token);r=x.role}
    else r=["owner","admin"].find(k=>logins[k].pass&&logins[k].pass===pass&&logins[k].name.toLowerCase()===name.toLowerCase());
    if(!r)throw Error("Wrong name or password.");
-   d.close();role(r);openAdmin();
+   d.close();role(r);say("Tap a yellow button to edit");
   }else{
    const who=$("#who").value;
    if(!owner)return;
@@ -111,9 +148,10 @@ $("#dlg").onclick=async e=>{
  }catch(x){say(x.message)}
 };
 $("#dlg").onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")($("#go")||$("#change")).click()};
-function openAdmin(){if(!admin)return;$("#admin").hidden=false;panel()}
-const LISTS={songs:["title","type","img","youtube","spotify","apple"],buttons:["label","url"],community:["label","url"],journal:["title","date","text","img"],items:["name","price","text","img"]};
-const GENERAL=["name","tagline","telegram","heroTag","heroTitle","hero","bg","fg","accent","font","size","weight","case","radius"];
+function openAdmin(t){if(!admin||!t)return;target=t;$("#admin").hidden=false;panel();$("#admin").scrollTop=0}
+function addNew(n){const o=n==="songs"?{title:"New song",type:"Single"}:{};n==="items"?D[n].push(o):D[n].unshift(o);render();openAdmin(n+"."+(n==="items"?D[n].length-1:0))}
+const LISTS={events:["title","date","place","text"],songs:["title","type","img","youtube","spotify","apple","amazon","audiomack"],buttons:["label","url"],community:["label","url"],journal:["title","date","text","img"],items:["name","price","text","img"]};
+const GENERAL=["name","tagline","telegram","payqr","heroTag","heroTitle","hero","bg","fg","accent","font","size","weight","case","radius"];
 const OPT={type:["Single","Album"],font:["Instrument Sans","Inter","Poppins","Montserrat","Playfair Display","Kantumruy Pro"],case:["none","uppercase"],weight:[400,700],ratio:["1/1","4/5","3/4","16/9","3/1"]};
 function input(path,k,v){
  const a=`data-p="${path}"`;
@@ -125,9 +163,13 @@ function input(path,k,v){
 }
 const crop=(p,o)=>`<p><b>Drag the photo to crop it</b></p>`+input(p+"ratio","ratio",o.ratio)+["zoom","x","y"].map(k=>`<label>${{zoom:"Zoom",x:"Move left/right",y:"Move up/down"}[k]}<input type="range" data-p="${p+k}" min="${k=="zoom"?1:0}" max="${k=="zoom"?3:100}" step="${k=="zoom"?.05:1}" value="${o[k]??(k=="zoom"?1:50)}"></label>`).join("")+pic(o,p?"img":"hero").replace('class="frame"',`class="frame" data-crop="${p}"`);
 function panel(){
- $("#admin").innerHTML=`<div><h2>${owner?"Owner":"Admin"} editor</h2><button class="btn main" id="save">Save</button><button class="btn" id="view">View site</button>${owner?`<button class="btn" onclick="showChange()">Change password</button>`:""}
-${owner?`<fieldset><legend>Design and profile</legend>${GENERAL.map(k=>input(k,k,D[k])).join("")}<b>Top photo crop</b>${crop("",D)}</fieldset>`:""}
-${Object.entries(LISTS).map(([n,f])=>`<h3>${n}</h3>${D[n].map((o,i)=>`<fieldset>${f.map(k=>input(`${n}.${i}.${k}`,k,o[k]??"")).join("")}${o.img?crop(`${n}.${i}.`,o):""}<button class="btn" data-up="${n}.${i}">Move up</button><button class="btn" data-del="${n}.${i}">Delete</button></fieldset>`).join("")}<button class="btn" data-add="${n}">+ Add</button>`).join("")}</div>`;
+ const [n,i]=target.split(".");
+ const item=(o,j)=>`<fieldset>${LISTS[n].map(k=>input(`${n}.${j}.${k}`,k,o[k]??"")).join("")}${o.img?crop(`${n}.${j}.`,o):""}${j?`<button class="btn" data-up="${n}.${j}">Move up</button>`:""}<button class="btn" data-del="${n}.${j}">Delete</button></fieldset>`;
+ const title={profile:"Name, photo and design",buttons:"Music links",community:"Social media",songs:"Song",journal:"Story",events:"Event",items:"Store item"}[n];
+ const body=n==="profile"?`<fieldset>${GENERAL.map(k=>input(k,k,D[k])).join("")}<b>Top photo crop</b>${crop("",D)}</fieldset>`
+  :i!==undefined?item(D[n][+i],+i)
+  :D[n].map(item).join("")+`<button class="btn" data-add="${n}">+ Add</button>`;
+ $("#admin").innerHTML=`<div><h2>${title}</h2><button class="btn main" id="save">Save and close</button>${body}<button class="btn main" id="save">Save and close</button></div>`;
 }
 $("#admin").onpointerdown=e=>{const f=e.target.closest("[data-crop]");if(!f)return;e.preventDefault();
  const p=f.dataset.crop,o=p.split(".").filter(Boolean).reduce((a,k)=>a[k],D),img=f.firstElementChild;
@@ -140,14 +182,17 @@ function set(path,v){const k=path.split("."),last=k.pop();k.reduce((o,x)=>o[x],D
 const shrink=f=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.8))};i.onerror=no;i.src=URL.createObjectURL(f)});
 $("#admin").onchange=async e=>{const t=e.target,p=t.dataset.p;if(!p)return;if(t.type==="file"){try{set(p,await shrink(t.files[0]));panel()}catch(x){say("Please use a JPG or PNG photo.")}}else{set(p,t.value);if(t.type==="range"||t.tagName==="SELECT"){const y=$("#admin").scrollTop;panel();$("#admin").scrollTop=y}}};
 $("#admin").onclick=async e=>{const d=e.target.dataset;
- if(e.target.id==="save"){try{if(API)await call({action:"save",data:D});else localStorage.setItem("site",JSON.stringify(D));say("Saved")}catch(x){say(x.message)}return}
- if(e.target.id==="view"){$("#admin").hidden=true;return}
+ if(e.target.id==="save"){try{if(API)await call({action:"save",data:D});else localStorage.setItem("site",JSON.stringify(D));$("#admin").hidden=true;render();say("Saved")}catch(x){say(x.message)}return}
  if(d.add)D[d.add].push({});
- else if(d.del){const[n,i]=d.del.split(".");if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent="Tap again to delete";return}D[n].splice(i,1)}
- else if(d.up){const[n,i]=d.up.split(".");if(+i)D[n].splice(i-1,0,...D[n].splice(i,1))}
+ else if(d.del){const[n,i]=d.del.split(".");if(!d.sure){d.sure=1;e.target.textContent="Tap again to delete";return}D[n].splice(i,1);if(target.includes("."))return $("#save").click()}
+ else if(d.up){const[n,i]=d.up.split(".");D[n].splice(i-1,0,...D[n].splice(i,1));if(target.includes("."))target=n+"."+(i-1)}
  else if(d.clear)set(d.clear,"");
  else return;
  const y=$("#admin").scrollTop;render();panel();$("#admin").scrollTop=y};
+// log out after 30 minutes without activity
+let idle;
+const restart=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(admin){signout();say("Logged out for safety")}},30*60*1000)};
+["pointerdown","keydown","scroll"].forEach(t=>addEventListener(t,restart,true));restart();
 (async()=>{
  try{const d=API?await(await fetch(API)).json():JSON.parse(localStorage.getItem("site"));if(d)Object.assign(D,d)}catch(e){}
  render();
