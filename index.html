@@ -40,7 +40,7 @@ dialog{color:#111;--fg:#111}
 .center{text-align:center}.qr{max-width:240px;width:100%;display:block;margin:12px auto;border-radius:12px}
 </style></head><body><main id="site"></main><dialog id="dlg"></dialog><div id="admin" hidden></div><div id="toast" hidden style="position:fixed;bottom:16px;left:16px;right:16px;background:#111;color:#fff;padding:12px;border-radius:10px;text-align:center;z-index:9"></div>
 <script>
-const API=""; // after the script works, put this between the quotes: https://script.google.com/macros/s/AKfycby4wguLgm6oy4JDe-AoOXuAGHzfhXyxjQIcEjrDIMaOqhPp842qagYTUeSgXIaRklx1/exec
+const API="https://script.google.com/macros/s/AKfycby4wguLgm6oy4JDe-AoOXuAGHzfhXyxjQIcEjrDIMaOqhPp842qagYTUeSgXIaRklx1/exec";
 let D={name:"Panha Khievsak",tagline:"Worship • Singer • Songwriter",telegram:"panhaservejesus",botlink:"",payinfo:"Scan the KHQR, pay, then send your order.",payqr:"",hero:"",heroTag:"LATEST SINGLE",heroTitle:"Your Song Title",bg:"#12102a",fg:"#f7f3ea",accent:"#f0b44c",font:"Instrument Sans",size:16,weight:700,case:"none",radius:30,
 buttons:[{"label": "YouTube", "url": "https://www.youtube.com/@panhakhievsak"}, {"label": "Spotify", "url": "https://open.spotify.com/artist/0mShQtFs9v3K1Yrz6PWsHN"}, {"label": "Apple Music", "url": "https://music.apple.com/kh/artist/panha-khievsak/6786866866"}, {"label": "Audiomack", "url": "https://audiomack.com/panhakhievsak"}],
 community:[{"label": "Facebook", "url": "https://www.facebook.com/panhaservejesus/"}, {"label": "Instagram", "url": "https://www.instagram.com/khievsakpanha/"}, {"label": "Telegram", "url": "https://t.me/panhaservejesus"}, {"label": "TikTok", "url": "https://www.tiktok.com/@panhaservejesus"}],
@@ -100,7 +100,7 @@ ${D.events.length||(admin&&!preview)?`<section id="events"><h2>Where I’m singi
 <section id="book"><h2>Invite me to sing</h2><p>Church services, youth gatherings, concerts and special events. Send me the date and place.</p>${msg("Hi, I want to book you to sing.","Book me")}</section>
 <section id="support" class="center"><h2>Support my music</h2><p>Your support helps me record and release more worship songs.</p>${D.payqr?`<img class="qr" src="${esc(D.payqr)}" alt="KHQR payment code">`:""}${msg("Hi, I want to support your music.","Support on Telegram")}${owner?ed("profile","Add my KHQR"):""}</section>
 <section id="join"><h2>Join my community</h2>${D.community.map(b=>`<a class="btn" target="_blank" rel="noopener" href="${safe(b.url)}">${esc(b.label)}</a>`).join("")}${ed("community","Edit social media")}</section>
-<footer>${admin&&!preview?`${owner?`<button class="btn" onclick="showChange()">Change password</button>`:""}<button class="btn" onclick="signout()">Log out</button>`:""}<p class="center"><small>© ${new Date().getFullYear()} ${esc(D.name)}</small></p></footer>`;
+<footer>${admin&&!preview?`${owner?`<button class="btn" onclick="showChange()">Change password</button>`:""}<button class="btn" onclick="signout()">Log out</button>`:admin?"":`<button class="btn" onclick="showLogin()">Staff login</button>`}<p class="center"><small>© ${new Date().getFullYear()} ${esc(D.name)}</small></p></footer>`;
 }
 async function call(body){
  const r=await(await fetch(API,{method:"POST",body:JSON.stringify({...body,token})})).json();
